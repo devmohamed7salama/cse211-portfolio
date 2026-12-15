@@ -1,0 +1,631 @@
+/* ============================================================
+   Personal Portfolio - style.css
+   Mohamed Khairy Fouad Badr Salama - 224101544
+   CSE211 Web Programming - Assignment 1
+
+   Palette: burgundy #6B1E2E / deep #4A1220, cream #F8F3E7,
+   beige #E4D8BE, gold #C9A227, ink #2E2A26.
+
+   CSS requirements demonstrated in this file:
+   1.  Element, class and ID selectors .... sections 1, 3, 4, 6, 7, 8
+   2.  Background and text colours ....... :root and every section
+   3.  Font family, size and weight ...... sections 1 and 2
+   4.  Text alignment and decoration ..... sections 2, 4, 6, 8
+   5.  Width and height .................. sections 3, 5, 7, 8
+   6.  Borders ........................... sections 3, 4, 5, 7, 8
+   7.  Margin and padding ................ every section
+   8.  CSS box model ..................... section 1 (box-sizing)
+                                           and section 5 (content,
+                                           padding, border, margin)
+   9.  List styling ...................... sections 3, 4, 6
+   10. Image styling ..................... section 4
+   11. Link and button styling ........... sections 3, 6, 8
+   ============================================================ */
+
+/* ---------- Colour variables ---------- */
+:root {
+    --burgundy: #6B1E2E;
+    --burgundy-deep: #4A1220;
+    --cream: #F8F3E7;
+    --cream-soft: #FBF7EE;
+    --beige: #E4D8BE;
+    --beige-line: #E0D2B4;
+    --gold: #C9A227;
+    --ink: #2E2A26;
+    --muted: #6B5A4A;
+}
+
+/* ---------- 1. Element selector: page defaults and box model ---------- */
+
+/* CSS box model: with border-box, the width of a box already includes
+   its padding and its border, so a 336px card stays 336px wide. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+main {
+    background-color: var(--cream);
+}
+
+/* ---------- 2. Font family, size, weight, alignment, decoration ---------- */
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--burgundy-deep);
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: none;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+/* Element selector: images never spill out of their column */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    background-color: var(--burgundy-deep);
+    border-bottom: 4px solid var(--gold);
+}
+
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.logo-mark {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* List styling: the navigation is a list with no markers */
+.nav-list {
+    list-style-type: none;
+    list-style-position: outside;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 28px;
+}
+
+/* Link styling: no underline until the mouse is on the link */
+.nav-list a {
+    color: #F2E7D3;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+/* ---------- 4. Section layout, intro and portrait ---------- */
+
+.section {
+    width: 1080px;
+    max-width: calc(100% - 96px);
+    margin: 0 auto;
+    padding: 64px 0;
+    border-bottom: 1px solid var(--beige);
+}
+
+/* ID selector for the introduction block */
+#intro {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+.intro-text {
+    flex: 1 1 560px;
+}
+
+.eyebrow {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+}
+
+/* Arabic name: right-to-left text, kept aligned with the heading above */
+.name-ar {
+    margin-bottom: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--muted);
+    text-align: left;
+    text-decoration: none;
+}
+
+.tagline {
+    margin-bottom: 20px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--burgundy);
+}
+
+.lead {
+    font-size: 17px;
+    color: #3B3733;
+}
+
+/* List styling: quick facts have no markers and a gold edge */
+.quick-facts {
+    list-style-type: none;
+    margin: 22px 0;
+    padding: 0;
+}
+
+.quick-facts li {
+    margin-bottom: 6px;
+    padding: 7px 14px;
+    background-color: var(--cream-soft);
+    border-left: 3px solid var(--gold);
+    font-size: 15px;
+}
+
+.quick-facts strong {
+    color: var(--burgundy-deep);
+    font-weight: 700;
+}
+
+.field {
+    margin-bottom: 0;
+    font-size: 16px;
+}
+
+.highlight {
+    background-color: #F1E7D2;
+    color: var(--burgundy-deep);
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* Image styling: round portrait with a double frame and a soft shadow */
+.portrait {
+    flex: 0 0 auto;
+    margin: 0;
+    text-align: center;
+}
+
+.portrait img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border: 6px solid var(--cream);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--gold), 0 16px 30px rgba(74, 18, 32, 0.25);
+}
+
+.portrait figcaption {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---------- 5. About Me: box model in use ---------- */
+/* Each list item below is a box: content, then padding, then border,
+   then margin. The border is visible so the box is easy to read. */
+
+.timeline {
+    list-style-type: none;
+    margin: 0 0 34px 0;
+    padding: 0;
+}
+
+.timeline li {
+    margin: 0 0 12px 0;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--beige);
+    border-left: 5px solid var(--burgundy);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.timeline strong {
+    color: var(--burgundy-deep);
+}
+
+.hobby-list {
+    list-style-type: square;
+    list-style-position: outside;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.hobby-list li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+.hobby-list li::marker {
+    color: var(--gold);
+}
+
+.hobby-list strong {
+    color: var(--burgundy-deep);
+}
+
+/* ---------- 6. Skills ---------- */
+
+.skills-grid {
+    display: flex;
+    gap: 28px;
+    margin-top: 26px;
+}
+
+.skills-column {
+    flex: 1 1 0;
+    padding: 26px 30px;
+    background-color: var(--cream-soft);
+    border: 1px solid var(--beige);
+    border-top: 5px solid var(--gold);
+    border-radius: 10px;
+}
+
+/* List styling for the skills list, selected by ID */
+#skills-list {
+    list-style-type: square;
+    list-style-position: inside;
+    margin: 0;
+    padding: 0;
+}
+
+#skills-list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--beige-line);
+    font-size: 16px;
+}
+
+#skills-list li::marker {
+    color: var(--burgundy);
+}
+
+.skills-column ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+.skills-column ul li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--beige-line);
+    font-size: 16px;
+}
+
+/* ---------- 7. Projects ---------- */
+
+.project-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 26px;
+}
+
+.project-card {
+    width: 336px;
+    margin: 0;
+    padding: 24px 26px 26px 26px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--beige);
+    border-top: 5px solid var(--burgundy);
+    border-radius: 10px;
+    box-shadow: 0 10px 22px rgba(74, 18, 32, 0.07);
+}
+
+.project-card h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.project-card p {
+    font-size: 15px;
+    color: #3B3733;
+}
+
+.project-number {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.tag-list {
+    list-style-type: none;
+    margin: 16px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-list li {
+    padding: 3px 10px;
+    background-color: #F1E7D2;
+    border: 1px solid var(--beige-line);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--burgundy-deep);
+}
+
+/* ---------- 8. Contact, form and button ---------- */
+
+.contact-layout {
+    display: flex;
+    gap: 36px;
+    margin-top: 26px;
+}
+
+.contact-info {
+    flex: 0 0 400px;
+    padding: 26px 28px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+}
+
+.contact-links {
+    list-style-type: none;
+    margin: 0 0 18px 0;
+    padding: 0;
+}
+
+.contact-links li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--beige-line);
+    font-size: 15px;
+}
+
+.link-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Link styling: underlined, then gold and thicker on hover */
+.contact-links a:link {
+    color: var(--burgundy);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.contact-links a:visited {
+    color: #7A5C3E;
+}
+
+.contact-links a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+.contact-links a:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.note {
+    margin-bottom: 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* ID selector for the form */
+#contact-form {
+    flex: 1 1 0;
+    padding: 28px 30px;
+    background-color: var(--cream-soft);
+    border: 1px solid var(--beige);
+    border-top: 5px solid var(--burgundy);
+    border-radius: 10px;
+}
+
+.form-field {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--burgundy-deep);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background-color: #FFFFFF;
+    border: 1px solid #CDBB99;
+    border-radius: 6px;
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border: 1px solid var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.35);
+}
+
+textarea {
+    height: 132px;
+    resize: vertical;
+}
+
+/* Button styling */
+.btn {
+    display: inline-block;
+    width: 210px;
+    height: 48px;
+    margin-top: 4px;
+    padding: 0 18px;
+    background-color: var(--burgundy);
+    color: var(--cream);
+    font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid var(--burgundy);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--burgundy-deep);
+}
+
+.btn:active {
+    background-color: var(--burgundy-deep);
+    border-color: var(--burgundy-deep);
+    color: var(--cream);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    padding: 26px 24px;
+    background-color: var(--burgundy-deep);
+    border-top: 4px solid var(--gold);
+    color: #E8DDC8;
+    text-align: center;
+    font-size: 14px;
+}
+
+.site-footer p {
+    margin: 4px 0;
+    text-align: center;
+}
+
+.footer-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cream);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 900px) {
+    .site-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 24px;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .section {
+        width: 100%;
+        max-width: 100%;
+        padding: 40px 24px;
+    }
+
+    #intro,
+    .skills-grid,
+    .contact-layout {
+        flex-direction: column;
+    }
+
+    .contact-info {
+        flex: 1 1 auto;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
