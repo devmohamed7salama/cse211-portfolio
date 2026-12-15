@@ -18,7 +18,7 @@ A personal portfolio page built for **CSE211 Web Programming, Assignment 1**, us
 | `assets/avatar.png` | Profile photo used in the intro section |
 | `HTML_Code.txt` | Plain-text copy of the HTML source (for submission) |
 | `CSS_Code.txt` | Plain-text copy of the CSS source (for submission) |
-| `portfolio.png` | Full-page screenshot of the finished site |
+| `portfolio-screenshot.png` | Full-page screenshot of the finished site |
 
 ## Sections
 
