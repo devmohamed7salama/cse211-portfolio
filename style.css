@@ -240,9 +240,9 @@ img {
     border-radius: 4px;
 }
 
-/* Image styling: the whole photo inside a square frame with a gold border.
-   object-fit: contain keeps the full photo, and the cream background of the
-   image fills the square around it, so nothing is cut off. */
+/* Image styling: the photo fills a rounded square frame with a gold border.
+   object-fit: cover fills the frame, and object-position keeps his face and
+   the desk inside the visible part of the photo. */
 .portrait {
     flex: 0 0 auto;
     margin: 0;
@@ -252,10 +252,10 @@ img {
 .portrait img {
     width: 360px;
     height: 360px;
-    object-fit: contain;
-    background-color: #F1E9D8;
+    object-fit: cover;
+    object-position: center 38%;
     border: 3px solid var(--gold);
-    border-radius: 0;
+    border-radius: 16px;
     box-shadow: 0 14px 26px rgba(74, 18, 32, 0.18);
 }
 
@@ -369,24 +369,55 @@ img {
     margin-top: 26px;
 }
 
+/* The whole card is one link, so the padding sits on the link and the card
+   itself only draws the frame and the shadow. */
 .project-card {
+    display: flex;
     width: 336px;
     margin: 0;
-    padding: 24px 26px 26px 26px;
+    padding: 0;
     background-color: #FFFFFF;
     border: 1px solid var(--beige);
     border-top: 5px solid var(--burgundy);
     border-radius: 10px;
     box-shadow: 0 10px 22px rgba(74, 18, 32, 0.07);
+    transition: box-shadow 0.2s ease, border-top-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-top-color: var(--gold);
+    box-shadow: 0 16px 30px rgba(74, 18, 32, 0.16);
+}
+
+/* Link styling: the card has no default blue text and no underline */
+.project-link {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 24px 26px 22px 26px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+/* Keyboard focus: a gold ring around the whole card */
+.project-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .project-card h3 {
     margin-bottom: 8px;
     font-size: 22px;
     font-weight: 700;
+    transition: color 0.2s ease;
 }
 
-.project-card p {
+.project-link:hover h3 {
+    color: var(--burgundy);
+}
+
+.project-text {
     font-size: 15px;
     color: #3B3733;
 }
@@ -419,6 +450,24 @@ img {
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--burgundy-deep);
+}
+
+/* Visit line: margin-top auto keeps it at the bottom of every card */
+.project-visit {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed var(--beige-line);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+}
+
+.project-link:hover .project-visit {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ---------- 8. Contact, form and button ---------- */
